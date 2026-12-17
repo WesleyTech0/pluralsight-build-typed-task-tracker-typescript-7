@@ -1,0 +1,19 @@
+{
+  "name": "typed-task-tracker",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Pluralsight Code Lab: Build a Typed Task Tracker on TypeScript 7",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "check": "tsc --noEmit",
+    "build": "tsc",
+    "start": "tsc && node dist/main.js",
+    "test": "node --test --test-concurrency=1 \"tests/*.test.mjs\""
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12"
+  }
+}

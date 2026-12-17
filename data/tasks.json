@@ -1,0 +1,7 @@
+[
+  { "id": 1, "title": "Draft the release notes", "status": "done", "createdAt": "2026-12-01T09:00:00.000Z", "tags": ["docs"] },
+  { "id": 2, "title": "Review the pull request", "status": "in-progress", "createdAt": "2026-12-02T10:30:00.000Z", "dueDate": "2026-12-20" },
+  { "id": 3, "title": "Update the onboarding guide", "status": "todo", "createdAt": "2026-12-03T14:15:00.000Z", "tags": ["docs", "onboarding"] },
+  { "id": 4, "title": 404, "status": "archived", "createdAt": "2026-12-04T08:45:00.000Z" },
+  { "id": 5, "title": "Plan the team retro", "status": "todo", "createdAt": "2026-12-05T16:00:00.000Z", "dueDate": "2026-12-19" }
+]
