@@ -24,20 +24,18 @@ This installs `@types/node` only, from `.npm-cache` (no network needed). TypeScr
 
 ## Offline npm cache
 
-`.npm-cache/` (about 51 MB, well under the 0.5 GB limit) holds everything the lab installs:
+`.npm-cache/` (about 31 MB, under the editor's 50 MB File Backup limit) holds everything the lab installs:
 
 - `@types/node` and `undici-types`, locked by `package-lock.json`.
-- `typescript@7.1.2` plus its native compiler binaries for **linux-x64** and **linux-arm64**. TypeScript 7 ships the compiler as a platform-specific package, so the image's CPU architecture must be one of these two.
+- `typescript@7.1.2` plus its native compiler binary for **linux-x64**. TypeScript 7 ships the compiler as a platform-specific package, so the image's CPU architecture must be x64. The lab image (Node.js v22, Ubuntu 22.04) is x86_64. A cache with linux-arm64 as well is about 51 MB, over the File Backup limit.
 
 To refresh the cache (for example, when TypeScript 7 has a new patch release), run this on a machine with network access, from a copy of the project's `main` branch with `.npm-cache` deleted. The `.npmrc` file must be absent or have `offline=true` removed while you do this:
 
 ```bash
 export npm_config_cache="$PWD/.npm-cache"
 npm ci
-for cpu in x64 arm64; do
-  rm -rf node_modules
-  npm install -D typescript@7 --os=linux --cpu=$cpu --ignore-scripts
-done
+rm -rf node_modules
+npm install -D typescript@7.1.2 --os=linux --cpu=x64 --ignore-scripts
 git checkout package.json package-lock.json
 rm -rf node_modules .npm-cache/_logs
 ```
@@ -54,15 +52,32 @@ Before publishing, test offline: run a Linux container with `--network none` and
 
 ## Checks
 
-Each task's Check runs one test by name. Replace `N.N` with the task number (2.1 through 6.4):
+Each task has one check in the Code Lab editor, set up the same way for all 17 tasks:
+
+| Setting | Value |
+| --- | --- |
+| Check type | Custom Test |
+| Description | `Run the Task N.N test in tests/step-0X.test.mjs` |
+| Command | `node {{test}}` |
+| Test Contents | `lab-content/check-wrapper.mjs` with `__TASK__` replaced by the task number (for example `2.1`) and `__PASSED__` replaced by the task's Passed message from `lab-content/tasks-and-checks.md`, as a JSON string |
+| Filename | `nt-test-task-N-N.mjs` (for example `nt-test-task-2-1.mjs`) |
+| Failed Pattern | `NT_CHECK_NEVER_PRINTED` (never matches, so the exit code decides) |
+| Timeout | 60 |
+| Dynamic Output | On |
+| Build First | Off |
+| Require Success | On |
+
+The wrapper runs the tests in `tests/*.test.mjs` whose names start with `Task N.N:`, using the Node.js test runner. If a test fails, it prints the first assertion message, which is the learner-facing failure message, and exits with status 1. If all pass, it prints the Passed message and exits with status 0. If no test ran, it prints "The check for this task didn't run. Save your files and try again." and exits with status 1. Dynamic Output shows the printed line as the task's feedback, so the platform's own Passed and Failed feedback fields are left empty.
+
+To run one check locally, outside the editor:
 
 ```bash
 node --test --test-concurrency=1 --test-name-pattern="Task N.N" tests/*.test.mjs
 ```
 
-A Check passes when the command exits with status 0. On failure, the assertion message in the output is the learner-facing failure message.
-
 The Checks write temporary files to `.checks/` (removed after each run) and build to `dist/`. Both are ignored by git.
+
+Editing a task in the editor takes it out of the learner view until it is attached again in its step's Task block, so attach tasks after their last edit.
 
 ## Steps and tasks
 

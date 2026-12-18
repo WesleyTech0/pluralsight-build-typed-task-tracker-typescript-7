@@ -3,7 +3,7 @@
 Code Labs ID: 67303aff-5d86-4bf0-a4fc-1d3176a6a21b
 Author: Wes Novack
 
-Each task below is code or configuration the learner writes. Every task has one Check, written with the Node.js test runner (`node:test`) in `tests/step-NN.test.mjs`, and every assertion in a Check has its own learner-facing failure message, and every task has a Passed message to paste into the Check's Passed feedback in Author Home (the test runner reports only success or failure, so Passed messages are configured on the platform, not in the tests). Steps 1 and 7 are the introduction and conclusion and have no tasks.
+Each task below is code or configuration the learner writes. Every task has one Check, written with the Node.js test runner (`node:test`) in `tests/step-NN.test.mjs`, and every assertion in a Check has its own learner-facing failure message, and every task has a Passed message. In the Code Lab, each task's check prints its own Passed or failure message (see Checks in `lab-content/environment.md`), so the platform's Passed and Failed feedback fields stay empty. Steps 1 and 7 are the introduction and conclusion and have no tasks.
 
 Run a single Check:
 
@@ -13,7 +13,7 @@ node --test --test-name-pattern="Task 2.1" tests/*.test.mjs
 
 Run all Checks: `npm test`. All 17 Checks pass on the `solution` branch, and each fails with a specific message on the `main` branch.
 
-Check types use Pluralsight's names: **Unit Test** (imports the learner's code and calls it), **Custom Test** (runs the TypeScript compiler on a generated snippet that uses the learner's types, including `@ts-expect-error` lines that must fail), **Command Test** (runs `tsc`, `node` or the build and inspects the result) and **Code Pattern** (scans the learner's source, with comments and strings removed).
+The labels on each Check below describe what its test does. In the Code Lab editor, every task's check is a **Custom Test** that runs these tests through `lab-content/check-wrapper.mjs`. The labels use Pluralsight's names: **Unit Test** (imports the learner's code and calls it), **Custom Test** (runs the TypeScript compiler on a generated snippet that uses the learner's types, including `@ts-expect-error` lines that must fail), **Command Test** (runs `tsc`, `node` or the build and inspects the result) and **Code Pattern** (scans the learner's source, with comments and strings removed).
 
 ## Step 2: Set Up and Run a TypeScript 7 Project
 

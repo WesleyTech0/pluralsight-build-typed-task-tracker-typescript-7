@@ -5,7 +5,7 @@ You've built a typed task tracker on TypeScript 7 and used the compiler to revie
 ## What you did
 
 - Installed TypeScript 7 and created a `tsconfig.json` with strict checking.
-- Saw that Node.js can run a `.ts` file without checking it, and that `tsc --noEmit` is the step that catches type errors.
+- Saw that Node.js can run a `.ts` file without checking it, and that `npm run check` (which runs `tsc --noEmit`) is the step that catches type errors.
 - Modeled tasks with an interface, `readonly` and optional properties, and a `Status` literal union built from an `as const` object.
 - Wrote typed functions and let TypeScript infer types where that was enough.
 - Modeled events with a discriminated union and used `never` to make the compiler check that every case is handled.
@@ -16,7 +16,7 @@ You've built a typed task tracker on TypeScript 7 and used the compiler to revie
 The same loop works for your own code and for code from an assistant:
 
 1. Describe your data with types, and let inference handle the rest.
-2. Run `tsc --noEmit` before you run the code.
+2. Run `npm run check` before you run the code.
 3. Treat `any`, type assertions (`as`) and non-null assertions (`!`) as places where the compiler has stopped checking. Look at each one, and replace it with `unknown` and narrowing where the data comes from outside the program.
 
 ## Extend the tracker
