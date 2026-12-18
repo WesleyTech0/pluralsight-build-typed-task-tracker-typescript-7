@@ -1,3 +1,4 @@
 /.checks/
 /dist/
 /node_modules/
+/.npm-cache/_logs/
