@@ -15,7 +15,7 @@ Learners build a command-line task tracker on TypeScript 7 from an empty file. T
 
 - Node.js 22.18 or later (the lab environment uses Node.js 22 on Ubuntu 22.04). Node.js 22.18 is the first 22.x release that runs `.ts` files without a flag, which Task 2.3 relies on.
 - npm
-- No network access is needed. `.npmrc` makes npm install from the committed `.npm-cache`, which holds TypeScript 7 for Linux (x64 and arm64) and `@types/node`. See `lab-content/environment.md` to refresh it.
+- No network access is needed. `.npmrc` makes npm install from the committed `.npm-cache`, which holds TypeScript 7 for Linux x64 and `@types/node`. See `lab-content/environment.md` to refresh it.
 - On macOS or Windows, TypeScript 7's native binary isn't in the cache. To run the project locally, install with `npm install -D typescript@7 --offline=false --cache ~/.npm`.
 
 ## Try it
