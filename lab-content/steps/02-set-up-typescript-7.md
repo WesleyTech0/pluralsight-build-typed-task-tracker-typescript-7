@@ -6,6 +6,8 @@ In this step, you'll install TypeScript 7, create a `tsconfig.json` file, and se
 
 TypeScript is a development dependency: you need it to check and build the project, but the program doesn't need it at run time.
 
+This environment has no internet connection, so npm installs TypeScript from a package cache stored in the project (`.npm-cache`). The command is the same one you'd use on your own machine.
+
 1. In the **Terminal**, install TypeScript 7:
 
    ```bash

@@ -6,11 +6,11 @@ Settings for the Pluralsight Code Lab Environment for **Build a Typed Task Track
 
 | Item | Value |
 | --- | --- |
-| Base image | Node.js 26 LTS (Linux). Node.js 22.18 or later also works. |
+| Base image | Ubuntu 22.04 with Node.js 22 (must be **22.18 or later**: Task 2.3 runs `node src/tracker.ts`, and type stripping is on by default only from 22.18). npm 10, bundled with Node.js 22, is what reads `.npm-cache`. |
 | Package manager | npm (bundled with Node.js) |
 | Editor | Code editor with the TypeScript language service, so learners can hover to see inferred types |
 | Terminal | Required. Opens in the project root. |
-| Network | npm registry access is required, because learners install TypeScript in Task 2.1. |
+| Network | None. Learners have no network access, so nothing is downloaded at run time. The project's `.npmrc` points npm at the committed cache in `.npm-cache` and turns on `offline=true`, so Task 2.1's `npm install -D typescript@7` installs from that cache. |
 
 ## Setup commands
 
@@ -20,13 +20,37 @@ Run once when the image is built, from the project root of the `main` branch:
 npm ci
 ```
 
-This installs `@types/node` only. TypeScript is intentionally not installed: the learner installs it in Task 2.1.
+This installs `@types/node` only, from `.npm-cache` (no network needed). TypeScript is intentionally not installed: the learner installs it in Task 2.1.
+
+## Offline npm cache
+
+`.npm-cache/` (about 51 MB, well under the 0.5 GB limit) holds everything the lab installs:
+
+- `@types/node` and `undici-types`, locked by `package-lock.json`.
+- `typescript@7.1.2` plus its native compiler binaries for **linux-x64** and **linux-arm64**. TypeScript 7 ships the compiler as a platform-specific package, so the image's CPU architecture must be one of these two.
+
+To refresh the cache (for example, when TypeScript 7 has a new patch release), run this on a machine with network access, from a copy of the project's `main` branch with `.npm-cache` deleted. The `.npmrc` file must be absent or have `offline=true` removed while you do this:
+
+```bash
+export npm_config_cache="$PWD/.npm-cache"
+npm ci
+for cpu in x64 arm64; do
+  rm -rf node_modules
+  npm install -D typescript@7 --os=linux --cpu=$cpu --ignore-scripts
+done
+git checkout package.json package-lock.json
+rm -rf node_modules .npm-cache/_logs
+```
+
+Then commit `.npm-cache/`. The `git checkout` puts back the starting `package.json` and lockfile, so learners still install TypeScript themselves. `@types/node` must stay pinned in `package-lock.json`, because `npm ci` reads it from the cache.
+
+Before publishing, test offline: run a Linux container with `--network none` and run `npm ci`, `npm install -D typescript@7` and `npx tsc -v`.
 
 ## Files
 
 - Open by default: `src/tracker.ts`.
 - Visible to learners: `package.json`, `src/`, `review/`, `data/`.
-- Hide from learners if the platform allows: `tests/`, `lab-content/`, `README.md`.
+- Hide from learners if the platform allows: `tests/`, `lab-content/`, `README.md`, `.npm-cache/`.
 
 ## Checks
 
