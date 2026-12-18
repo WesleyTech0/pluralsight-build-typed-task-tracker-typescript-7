@@ -13,8 +13,10 @@ Learners build a command-line task tracker on TypeScript 7 from an empty file. T
 
 ## Requirements
 
-- Node.js 26 LTS (Node.js 22.18 or later works)
+- Node.js 22.18 or later (the lab environment uses Node.js 22 on Ubuntu 22.04). Node.js 22.18 is the first 22.x release that runs `.ts` files without a flag, which Task 2.3 relies on.
 - npm
+- No network access is needed. `.npmrc` makes npm install from the committed `.npm-cache`, which holds TypeScript 7 for Linux (x64 and arm64) and `@types/node`. See `lab-content/environment.md` to refresh it.
+- On macOS or Windows, TypeScript 7's native binary isn't in the cache. To run the project locally, install with `npm install -D typescript@7 --offline=false --cache ~/.npm`.
 
 ## Try it
 
@@ -52,4 +54,5 @@ Task summary
 | `lab-content/steps/` | Learner-facing instructions in Markdown, one file per step. |
 | `lab-content/descriptions.md` | Short and long descriptions, and one-sentence module descriptions. |
 | `lab-content/tasks-and-checks.md` | Numbered tasks with their Checks and failure messages. |
-| `lab-content/environment.md` | Code Lab Environment configuration. |
+| `lab-content/environment.md` | Code Lab Environment configuration, including the offline npm cache. |
+| `.npmrc`, `.npm-cache/` | Offline npm configuration and the cache it reads. |
